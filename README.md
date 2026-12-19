@@ -27,3 +27,55 @@ Input is a manually transcribed directed edge list. The assistant uses figure la
 See [QA.md](QA.md) for measured results, review status and release limits.
 
 For a labeled SVG, run `python3 import_figure.py data/manual.svg > edges.json` and build the snapshot from `edges.json`. Each connector carries its evidence ID, figure label, starting component and ending component in XML attributes. The included diagram serves as a working example.
+
+---
+
+## Architecture & Repository Map
+
+```mermaid
+flowchart TD
+    root["diagram-manual-assistant"]
+    root --> n0["qa/ (9 files): Project file"]
+    root --> n1["data/ (2 files): Datasets"]
+    root --> n2["common.py: Python source module"]
+    root --> n3["core.py: Core logic"]
+    root --> n4["domain.py: Python source module"]
+    root --> n5["evaluate.py: Python source module"]
+    root --> tests["Tests & Verification"]
+```
+
+## Project Overview
+
+| Attribute | Details |
+| --- | --- |
+| **Repository** | `diagram-manual-assistant` |
+| **Status** | Active repository |
+| **Files (tracked scope)** | 22 |
+| **Primary Languages** | Python (8) |
+| **Tests** | Included |
+| **CI / Workflows** | Not configured |
+| **License** | Not specified |
+
+## Repository Structure
+
+| Path | Type | Files | Purpose |
+| --- | --- | ---: | --- |
+| `data/` | Directory | 2 | Datasets and sample data |
+| `qa/` | Directory | 9 | Project directory |
+| `.gitignore` | File | 1 | Git ignore rules |
+| `common.py` | File | 1 | Python source module |
+| `core.py` | File | 1 | Core logic and utilities |
+| `domain.py` | File | 1 | Python source module |
+| `evaluate.py` | File | 1 | Python source module |
+| `extra_checks.py` | File | 1 | Python source module |
+| `import_figure.py` | File | 1 | Python source module |
+| `QA.md` | File | 1 | Documentation |
+| `README.md` | File | 1 | Project documentation |
+| `test_app.py` | File | 1 | Automated test module |
+| `test_domain.py` | File | 1 | Automated test module |
+
+## Quick Reference Commands
+
+| Task | Command |
+| --- | --- |
+| **Run tests** | `python3 -m unittest discover -p 'test*.py'` |
